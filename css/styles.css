@@ -1,0 +1,20 @@
+:root {
+    --color-bg: #0F1720;
+    --color-surface: #1A2535;
+    --color-footer: #131D2A;
+    --color-accent: #FFB347;
+    --color-text: #FFFFFF;
+    --color-muted: #94A3B8;
+    --color-on-accent: #0F1720;
+    --color-error: #FF6B6B;
+
+    --font-body: "Poppins", sans-serif;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    --radius-tarjeta: 1.25rem;
+    --radius-pildora: 62.438rem;
+}
