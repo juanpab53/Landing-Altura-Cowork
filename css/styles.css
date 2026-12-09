@@ -17,4 +17,788 @@
 
     --radius-tarjeta: 1.25rem;
     --radius-pildora: 62.438rem;
+
+    --container-max: 80rem;
+}
+
+/* =========================================
+   Estilos base
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-weight: var(--fw-regular);
+    line-height: 1.6;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* =========================================
+   Componentes reutilizables
+   ========================================= */
+
+.etiqueta {
+    display: inline-block;
+    background-color: rgba(255, 179, 71, 0.12);
+    color: var(--color-accent);
+    font-weight: var(--fw-semibold);
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pildora);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.btn {
+    display: inline-flex;
+    padding: 0.85rem 1rem;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    border: 1px solid transparent;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    border-radius: var(--radius-pildora);
+    margin-bottom: 1rem;
+}
+
+.btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.btn-borde {
+    width: 100%;
+    background-color: transparent;
+    border-color: rgba(255, 179, 71, 0.55);
+    color: var(--color-accent);
+}
+
+.btn-borde:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    opacity: 1;
+}
+
+.btn-oscuro {
+    width: 100%;
+    background-color: var(--color-on-accent);
+    color: var(--color-accent);
+}
+
+input[type="email"] {
+    width: 100%;
+    background-color: rgba(19, 29, 42, 0.85);
+    color: var(--color-text);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-pildora);
+    padding: 0.85rem 1.5rem;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input[type="email"]::placeholder {
+    color: var(--color-muted);
+}
+
+input[type="email"]:focus {
+    border-color: var(--color-accent);
+}
+
+/* =========================================
+   Encabezado y Navegación
+   ========================================= */
+.encabezado {
+    
+    top: 0;
+    z-index: 100;
+    background-color: rgba(15, 23, 32, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.75rem;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.logo span {
+    font-size: 0.75rem;
+    font-weight: var(--fw-semibold);
+    color: var(--color-accent);
+}
+
+/* En móvil: menú escritorio oculto, menú desplegable visible */
+.navegacion-escritorio {
+    display: none;
+}
+
+.menu-movil {
+    display: block;
+    position: relative;
+}
+
+.menu-movil summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pildora);
+}
+
+.menu-movil summary::-webkit-details-marker {
+    display: none;
+}
+
+.navegacion-movil {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.75rem);
+    min-width: 12rem;
+    background-color: var(--color-surface);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: var(--radius-tarjeta);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.navegacion-movil a {
+    display: block;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.navegacion-movil a:hover {
+    background-color: rgba(255, 179, 71, 0.12);
+    color: var(--color-accent);
+}
+
+/* =========================================
+   Hero (#inicio)
+   ========================================= */
+.hero {
+    text-align: center;
+    padding: 4.5rem 0 5.5rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    background-image:
+        radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255, 179, 71, 0.15) 0%, rgba(15, 23, 32, 0) 75%),
+        repeating-linear-gradient(-45deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 28px);
+}
+
+#titulo-hero {
+    font-size: clamp(2.25rem, 5vw, 3.65rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.15;
+    color: var(--color-accent);
+    max-width: 48rem;
+    margin-inline: auto;
+}
+
+#titulo-hero span {
+    display: block;
+    color: var(--color-text);
+}
+
+.hero p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    max-width: 34rem;
+    margin: 1.25rem auto 2.25rem;
+}
+
+.reservar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.reservar .btn {
+    width: 100%;
+}
+
+/* =========================================
+   Sección Nosotros (#nosotros)
+   ========================================= */
+#nosotros {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    padding: 4rem 0;
+}
+
+.contenido-nosotros h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+}
+
+.contenido-nosotros p {
+    color: var(--color-muted);
+    font-size: 0.925rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.imagen-nosotros img {
+    width: 100%;
+    border-radius: var(--radius-tarjeta);
+    object-fit: cover;
+}
+
+/* =========================================
+   Sección Espacios (#espacios)
+   ========================================= */
+#espacios {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    padding: 4rem 0;
+}
+
+.texto-espacios h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.texto-espacios p {
+    color: var(--color-muted);
+    font-size: 0.925rem;
+    max-width: 24rem;
+}
+
+.lista-espacios {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tarjeta-lista {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-tarjeta);
+    padding: 1.35rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition: transform 0.2s ease;
+}
+
+.tarjeta-lista:hover {
+    transform: translateX(4px);
+}
+
+.icono-espacio {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.icono-espacio img {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+}
+
+.info-espacio h3 {
+    font-size: 0.975rem;
+    font-weight: var(--fw-semibold);
+    margin-bottom: 0.2rem;
+}
+
+.info-espacio p {
+    font-size: 0.825rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+/* =========================================
+   Preguntas Frecuentes y Boletín
+   ========================================= */
+.contenedor-faq-boletin {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    padding: 4rem 0;
+}
+
+#preguntas h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.lista-preguntas details {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 1.25rem 0;
+}
+
+.lista-preguntas summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.95rem;
+    font-weight: var(--fw-medium);
+    color: var(--color-text);
+}
+
+.lista-preguntas summary::-webkit-details-marker {
+    display: none;
+}
+
+.lista-preguntas summary i {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.75rem;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.lista-preguntas details[open] summary i {
+    transform: rotate(45deg);
+}
+
+.lista-preguntas details p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin-top: 0.85rem;
+    padding-right: 2rem;
+}
+
+.boletin h2 {
+    font-size: 1.35rem;
+    font-weight: var(--fw-bold);
+    margin-bottom: 0.65rem;
+}
+
+.boletin p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.boletin form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.boletin .btn {
+    width: 100%;
+}
+
+/* =========================================
+   Sección Opiniones (#opiniones)
+   ========================================= */
+#opiniones {
+    padding: 4.5rem 0;
+}
+
+.encabezado-seccion {
+    margin-bottom: 2.5rem;
+}
+
+.encabezado-seccion h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.2;
+}
+
+.encabezado-seccion.centrado {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.lista-opiniones {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.tarjeta-opinion {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-tarjeta);
+    padding: 1.85rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.autor-opinion {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.9rem;
+    font-weight: var(--fw-bold);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.autor-opinion strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: var(--fw-semibold);
+    color: var(--color-text);
+}
+
+.autor-opinion span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.tarjeta-opinion blockquote p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+}
+
+/* Tarjeta de opinión destacada */
+.tarjeta-opinion.destacada {
+    background-color: var(--color-accent);
+}
+
+.tarjeta-opinion.destacada .avatar {
+    background-color: var(--color-on-accent);
+    color: var(--color-accent);
+}
+
+.tarjeta-opinion.destacada .autor-opinion strong,
+.tarjeta-opinion.destacada .autor-opinion span,
+.tarjeta-opinion.destacada blockquote p {
+    color: var(--color-on-accent);
+}
+
+/* =========================================
+   Sección Precios (#precios)
+   ========================================= */
+#precios {
+    padding: 4.5rem 0 6rem;
+}
+
+.lista-precios {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+.tarjeta-precio {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-tarjeta);
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-plan {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.cabecera-plan h3 {
+    font-size: 1.05rem;
+    font-weight: var(--fw-semibold);
+}
+
+.precio {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.precio strong {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-weight: var(--fw-bold);
+    line-height: 1.1;
+}
+
+.precio span {
+    font-size: 0.825rem;
+    color: var(--color-muted);
+}
+
+.beneficios-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.beneficios-plan li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.beneficios-plan i {
+    font-size: 0.75rem;
+}
+
+/* Tarjeta de precio destacada */
+.tarjeta-precio.destacado {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.insignia-plan {
+    background-color: var(--color-on-accent);
+    color: var(--color-accent);
+    font-size: 0.6875rem;
+    font-weight: var(--fw-semibold);
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pildora);
+}
+
+.tarjeta-precio.destacado .precio strong,
+.tarjeta-precio.destacado .precio span,
+.tarjeta-precio.destacado .beneficios-plan li,
+.tarjeta-precio.destacado .beneficios-plan i {
+    color: var(--color-on-accent);
+}
+
+/* =========================================
+   Pie de página (Footer)
+   ========================================= */
+.pie-pagina {
+    background-color: var(--color-footer);
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    padding: 1.75rem 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.contenido-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.navegacion-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.navegacion-footer a {
+    transition: color 0.2s ease;
+}
+
+.navegacion-footer a:hover {
+    color: var(--color-accent);
+}
+
+/* =========================================
+   Breakpoints Progresivos (Tablet >= 768px)
+   ========================================= */
+@media (min-width: 768px) {
+    .menu-movil {
+        display: none;
+    }
+
+    .navegacion-escritorio {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .navegacion-escritorio a {
+        font-size: 0.85rem;
+        font-weight: var(--fw-medium);
+        color: var(--color-muted);
+        transition: color 0.2s ease;
+    }
+
+    .navegacion-escritorio a:hover {
+        color: var(--color-text);
+    }
+
+    .hero {
+        padding: 6.5rem 0 7.5rem;
+    }
+
+    .reservar {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .reservar input[type="email"] {
+        width: min(100%, 18rem);
+    }
+
+    .reservar .btn {
+        width: auto;
+    }
+
+    .boletin form {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .boletin input[type="email"] {
+        flex: 1 1 14rem;
+        width: auto;
+    }
+
+    .boletin .btn {
+        width: auto;
+    }
+}
+
+/* =========================================
+   Breakpoints Progresivos (Escritorio >= 960px)
+   ========================================= */
+@media (min-width: 960px) {
+    #nosotros {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 4.5rem;
+        padding: 6rem 0;
+    }
+
+    #espacios {
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: start;
+        gap: 4rem;
+        padding: 5rem 0;
+    }
+
+    .contenedor-faq-boletin {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 4.5rem;
+        padding: 5.5rem 0;
+    }
+
+    #opiniones {
+        padding: 5rem 0;
+    }
+
+    .lista-opiniones {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    #precios {
+        padding: 5rem 0 6.5rem;
+    }
+
+    .encabezado-seccion.centrado {
+        margin-bottom: 3.5rem;
+    }
+
+    .lista-precios {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    .tarjeta-precio.destacado {
+        padding: 3rem 2rem;
+    }
 }
